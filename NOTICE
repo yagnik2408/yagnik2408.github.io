@@ -1,0 +1,13 @@
+NOTICE — code, content and assets
+=================================
+
+Source code: derived from the MIT-licensed template github.com/HasnainIrfan/3d-portfolio
+(Copyright (c) 2026 Hasnain Irfan). Most of the template has been rewritten; the MIT
+notice is retained in LICENSE as required.
+
+Removed from the template (not relicensable, per its original NOTICE): personal content,
+the Sketchfab 3D model, project screenshots, client logos, og image and resume PDF.
+
+Content in this repository (text, project descriptions, resume PDF) is the property of
+Yagnik Domadiya. All visuals are generated at runtime (Three.js scenes, SVG line art);
+no third-party images, models or fonts are bundled. Fonts are system fonts.
