@@ -104,6 +104,44 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
     radial-gradient(circle at 50% 50%, transparent 0 46%, rgba(214,195,156,.18) 46.3%, transparent 47%);
 }
 
+.workflow-preview {
+  height: 100%; position: relative; display: grid; align-content: center; padding: 1.25rem;
+  background-color: #13171a;
+  background-image: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--ink) 13%, transparent), transparent 70%),
+    radial-gradient(#ffffff19 1px, transparent 1px);
+  background-size: auto, 14px 14px;
+}
+.workflow-label, .workflow-tool { position: absolute; left: 1.25rem; font: .66rem ui-monospace, monospace; letter-spacing: .06em; color: var(--ink); }
+.workflow-label { top: 1.25rem; } .workflow-tool { bottom: 1.25rem; }
+.workflow-stages { display: flex; justify-content: center; }
+.preview-readout, .roster-demo { margin: 0 auto clamp(.6rem, 2vw, 2rem); }
+.preview-readout { display: flex; align-items: center; gap: 1rem; }
+.preview-readout strong { font: clamp(2rem, 5vw, 5rem) var(--font-display); color: var(--ink); }
+.preview-readout span, .roster-demo small { font: .68rem/1.5 ui-monospace, monospace; }
+.roster-demo { width: min(16rem, 80%); }
+.roster-demo div { display: grid; grid-template-columns: 4rem repeat(7, 1fr); gap: 3px; align-items: center; }
+.roster-demo i { height: .55rem; background: var(--ink); border-radius: 2px; }
+@media (max-width: 450px) {
+  .workflow-preview { padding: .75rem; }
+  .workflow-label { top: .6rem; left: .75rem; }
+  .workflow-tool { left: .75rem; bottom: .5rem; }
+}
+.workflow-step { flex: 1; min-width: 0; max-width: 9rem; position: relative; display: grid; justify-items: center; align-content: start; gap: .75rem; text-align: center; font-size: clamp(.65rem, 1vw, .9rem); }
+.workflow-step:not(:last-child)::before { content: ""; position: absolute; left: 50%; top: 1rem; width: 100%; height: 1px; background: var(--ink); opacity: .45; }
+.workflow-node { position: relative; width: 2rem; height: 2rem; border: 1px solid var(--ink); border-radius: 50%; display: grid; place-items: center; background: #171b1e; }
+.workflow-node i { width: .5rem; height: .5rem; background: var(--ink); transform: rotate(45deg); }
+@keyframes signal { 40% { background: var(--ink); box-shadow: 0 0 20px var(--ink); } }
+@media (prefers-reduced-motion: no-preference) {
+  .tilt:is(:hover,:focus-within) .workflow-node, .in .workflow-node { animation: signal 1.5s var(--delay) 2; }
+  .metric.in .metric-track i { animation: draw .9s ease-out both; }
+}
+.metric-track { display: block; height: 3px; margin: 1.25rem 0; background: #45423b; }
+.metric-track i { display: block; height: 100%; background: var(--color-gold); transform-origin: left; }
+.guide-launch, .portfolio-guide { position: fixed; inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) auto; }
+.guide-launch { z-index: 55; border: 1px solid #9e906f; border-radius: 2rem; background: #20201f; padding: .75rem 1.1rem; color: var(--color-gold); font-size: .875rem; }
+.portfolio-guide { width: min(24rem, calc(100vw - 2rem)); max-height: 75dvh; overflow: auto; margin: 0; background: #191a1c; color: var(--color-ivory); padding: 1.4rem; border: 1px solid #645f52; border-radius: 1.2rem; box-shadow: 0 1rem 4rem #0008; }
+.portfolio-guide::backdrop { background: #0007; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }

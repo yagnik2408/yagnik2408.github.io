@@ -13,6 +13,7 @@ export default function About() {
       <div className="mx-auto max-w-5xl">
         <p className="eyebrow">About</p>
         <h1 className="display mt-3 text-5xl md:text-6xl">How I work</h1>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ash">At uClockit HR, I work on what happens between a question and an answer. My master’s project took me into a different kind of decision. Who can cover a shift, which rules have to hold, and where can a planner make a trade-off?</p>
         <div className="mt-12 grid gap-8 md:grid-cols-3">
           {PRINCIPLES.map((p) => (
             <div key={p.title} className="reveal">

@@ -13,11 +13,11 @@ export default function Home() {
         <div className="mx-auto w-full max-w-7xl">
           <p className="eyebrow rise" style={{ "--d": "100ms" } as React.CSSProperties}>{PERSON.role} · {PERSON.location}</p>
           <h1 className="display rise mt-6 max-w-3xl text-5xl leading-[1.04] sm:text-6xl lg:text-7xl" style={{ "--d": "250ms" } as React.CSSProperties}>
-            Building AI systems that <span className="gold-text italic">solve real problems.</span>
+            Yagnik <span className="gold-text italic">Domadiya.</span>
           </h1>
           <div className="hairline mt-8 max-w-md" />
           <p className="rise mt-8 max-w-xl text-lg leading-relaxed text-ash" style={{ "--d": "500ms" } as React.CSSProperties}>
-            Machine learning, retrieval systems, agentic workflows, and production AI engineering.
+            I build AI assistants that answer from company knowledge, and scheduling tools that turn staffing rules into workable rosters.
           </p>
           <div className="rise mt-10 flex flex-wrap items-center gap-4" style={{ "--d": "700ms" } as React.CSSProperties}>
             <a href="#work" className="rounded-full bg-gold px-7 py-3 text-sm font-medium text-obsidian transition-transform hover:-translate-y-0.5">Explore My Work</a>
@@ -35,6 +35,19 @@ export default function Home() {
           <p className="eyebrow reveal md:col-span-3">Introduction</p>
           <p className="display reveal text-2xl leading-snug text-ivory md:col-span-8 md:text-4xl">{INTRO}</p>
         </div>
+      </section>
+
+      <section aria-label="Selected project results" className="mx-auto grid max-w-7xl gap-px border-y border-line bg-line md:grid-cols-3">
+        {[
+          { slug: "enterprise-ai-assistant", value: "≈85%", title: "Less manual content effort", note: "Internal estimate reported on my résumé", width: "85%" },
+          { slug: "ai-workforce-scheduler", value: "100%", title: "Staffing coverage", note: "One logged run on sample roster data", width: "100%" },
+          { slug: "skin-care-assistant", value: "94.52%", title: "Peak validation accuracy", note: "3,743 validation images · epoch 20", width: "94.52%" },
+        ].map(m => <Link key={m.slug} href={`/projects/${m.slug}`} className="reveal metric bg-panel px-7 py-9">
+          <span className="display block text-5xl text-gold">{m.value}</span>
+          <span className="metric-track" aria-hidden="true"><i style={{ width: m.width }} /></span>
+          <span className="block text-lg">{m.title} ↗</span>
+          <span className="mt-2 block text-sm text-ash">{m.note}</span>
+        </Link>)}
       </section>
 
       <section id="work" className="scroll-mt-20 px-5 py-20 md:px-10">

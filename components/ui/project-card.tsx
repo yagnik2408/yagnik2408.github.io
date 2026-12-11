@@ -1,15 +1,15 @@
 import Link from "next/link";
 import type { Project } from "@/constants/projects";
-import { ProjectArt } from "./project-art";
+import { WorkflowPreview } from "./workflow-preview";
 import { TiltCard } from "./tilt-card";
 
-export function ProjectCard({ project, index, large = false }: { project: Project; index: number; large?: boolean }) {
+export function ProjectCard({ project, large = false }: { project: Project; index: number; large?: boolean }) {
   return (
     <TiltCard className={`rounded-2xl border border-line bg-panel ${large ? "" : "h-full"}`}>
       <article className="flex h-full flex-col overflow-hidden rounded-2xl">
         <div className={`${large ? "aspect-[16/9]" : "aspect-[16/10]"} overflow-hidden border-b border-line`}>
           <div className="h-full w-full transition-transform duration-700 hover:scale-105">
-            <ProjectArt visual={project.visual} seed={index + 1} />
+            <WorkflowPreview project={project} />
           </div>
         </div>
         <div className="flex flex-1 flex-col gap-3 p-6">
