@@ -1,10 +1,24 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
+import "./previews.css";
+import "./guide.css";
 import { PortfolioGuide } from "@/components/ui/portfolio-guide";
 import { Nav } from "@/components/ui/nav";
 import { Footer } from "@/components/ui/footer";
 import { RevealRoot } from "@/components/ui/reveal-root";
 import { PERSON, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/constants/site";
+
+const geist = localFont({
+  src: "../node_modules/next/dist/next-devtools/server/font/geist-latin.woff2",
+  variable: "--geist",
+  weight: "100 900",
+  display: "swap",
+});
+
+const initTheme = `try {
+  if (localStorage.getItem("portfolio-theme") === "dark") document.documentElement.dataset.theme = "dark";
+} catch {}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -22,7 +36,7 @@ export const metadata: Metadata = {
   authors: [{ name: PERSON.name, url: PERSON.github }],
 };
 
-export const viewport: Viewport = { themeColor: "#101113", colorScheme: "dark" };
+export const viewport: Viewport = { colorScheme: "light dark" };
 
 const personLd = {
   "@context": "https://schema.org",
@@ -36,9 +50,9 @@ const personLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" className={geist.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: initTheme }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
       </head>
       <body>

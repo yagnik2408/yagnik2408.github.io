@@ -3,28 +3,20 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-/** Adds `.in` to every `.reveal` element as it scrolls into view. Content stays server-rendered. */
 export function RevealRoot() {
   const pathname = usePathname();
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>(".reveal:not(.in)"));
-    if (!("IntersectionObserver" in window)) {
-      els.forEach((e) => e.classList.add("in"));
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const en of entries) {
-          if (en.isIntersecting) {
-            en.target.classList.add("in");
-            io.unobserve(en.target);
-          }
+    if (!window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
         }
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
-    );
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
+      }
+    });
+    document.querySelectorAll(".reveal:not(.in)").forEach(node => observer.observe(node));
+    return () => observer.disconnect();
   }, [pathname]);
   return null;
 }

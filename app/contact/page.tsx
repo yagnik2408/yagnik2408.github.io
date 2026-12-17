@@ -31,10 +31,10 @@ export default function Contact() {
                   href={r.href}
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   {...(r.label === "Résumé" ? { download: true } : {})}
-                  className="group flex items-center justify-between gap-6 py-6 transition-colors hover:text-gold"
+                  className="group flex flex-col md:flex-row md:items-center justify-between gap-2 py-6 transition-colors hover:text-gold"
                 >
                   <span className="eyebrow">{r.label}</span>
-                  <span className="display text-xl md:text-3xl">{r.value} <span aria-hidden className="text-gold transition-transform group-hover:translate-x-1">→</span></span>
+                  <span className="display break-all text-lg md:text-3xl">{r.value} <span aria-hidden className="text-gold transition-transform group-hover:translate-x-1">→</span></span>
                 </a>
               </li>
             );

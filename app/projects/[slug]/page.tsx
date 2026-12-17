@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { LazyScene } from "@/components/scene/lazy-scene";
+import { WorkflowPreview } from "@/components/ui/workflow-preview";
 import { PROJECTS, getProject } from "@/constants/projects";
 
 export function generateStaticParams() {
@@ -52,10 +52,10 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
     <article className="px-5 pb-24 pt-28 md:px-10">
       <div className="mx-auto max-w-7xl">
         <Link href="/projects" className="text-sm text-ash hover:text-ivory">← All projects</Link>
-        <header className="relative isolate mt-8 grid items-center gap-8 overflow-hidden rounded-3xl border border-line bg-panel p-8 md:grid-cols-2 md:p-12">
+        <header className="relative isolate mt-8 grid items-center gap-8 overflow-hidden rounded-3xl border border-line bg-panel p-5 md:grid-cols-2 md:p-10">
           <div>
             <p className="eyebrow">{p.kind} · {p.category}</p>
-            <h1 className="display mt-4 text-4xl leading-tight md:text-6xl">{p.title}</h1>
+            <h1 className="display mt-4 text-4xl leading-tight lg:text-5xl">{p.title}</h1>
             <p className="mt-4 text-lg text-ash">{p.subtitle}</p>
             <p className="mt-4 inline-block rounded-full border border-gold/40 px-4 py-1.5 text-xs text-gold">{p.status}</p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -69,7 +69,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
               {p.stack.map((t) => <li key={t} className="rounded-full border border-line px-3 py-1 text-xs text-ash">{t}</li>)}
             </ul>
           </div>
-          <LazyScene kind={p.visual} className="relative h-72 md:h-96" />
+          <WorkflowPreview slug={p.slug} />
         </header>
 
         <div className="mt-8">
@@ -122,7 +122,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           <Section n={8} title="Failure modes, limitations and lessons"><Bullets items={s.limitations} /></Section>
           <Section n={9} title="Source and related material">
             {p.repo ? (
-              <a href={p.repo} target="_blank" rel="noopener noreferrer" className="text-gold underline-offset-4 hover:underline">{p.repo.replace("https://", "")} ↗</a>
+              <a href={p.repo} target="_blank" rel="noopener noreferrer" className="break-all text-gold underline-offset-4 hover:underline">{p.repo.replace("https://", "")} ↗</a>
             ) : (
               <p className="text-ash">{p.repoNote ?? "No public repository."}</p>
             )}

@@ -1,36 +1,60 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useRef } from "react";
 import { NAV, PERSON } from "@/constants/site";
 
+function toggleTheme() {
+  const root = document.documentElement;
+  const theme = root.dataset.theme === "dark" ? "light" : "dark";
+  root.dataset.theme = theme;
+  try {
+    localStorage.setItem("portfolio-theme", theme);
+  } catch {
+    // Private sessions may only allow an in-memory preference.
+  }
+}
+
 export function Nav() {
+  const current = usePathname();
+  const menu = useRef<HTMLDetailsElement>(null);
+
+  const links = NAV.map(({ href, label }) => {
+    const active = current === href || (href !== "/" && current.startsWith(href + "/"));
+    return (
+      <li key={href}>
+        <Link aria-current={active ? "page" : undefined} href={href}>{label}</Link>
+      </li>
+    );
+  });
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-obsidian/70 backdrop-blur-md">
-      <nav aria-label="Primary" className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-10">
-        <Link href="/" className="display text-lg tracking-wide text-ivory">
-          Yagnik Domadiya
-        </Link>
-        <ul className="hidden items-center gap-8 text-sm text-ash md:flex">
-          {NAV.map((n) => (
-            <li key={n.href}>
-              <Link href={n.href} className="transition-colors hover:text-ivory">{n.label}</Link>
-            </li>
-          ))}
-          <li>
-            <a href={PERSON.resume} download className="rounded-full border border-gold/60 px-4 py-1.5 text-gold transition-colors hover:bg-gold hover:text-obsidian">
-              Résumé
-            </a>
-          </li>
-        </ul>
-        <details className="group relative md:hidden">
-          <summary className="cursor-pointer list-none rounded-full border border-line px-4 py-1.5 text-sm text-ivory [&::-webkit-details-marker]:hidden">
-            Menu
-          </summary>
-          <ul className="absolute right-0 mt-3 w-48 rounded-xl border border-line bg-panel p-2 text-sm shadow-2xl">
-            {NAV.map((n) => (
-              <li key={n.href}><Link href={n.href} className="block rounded-lg px-3 py-2 text-ivory hover:bg-white/5">{n.label}</Link></li>
-            ))}
-            <li><a href={PERSON.resume} download className="block rounded-lg px-3 py-2 text-gold hover:bg-white/5">Download résumé</a></li>
-          </ul>
-        </details>
+    <header className="masthead">
+      <nav aria-label="Primary" className="shell">
+        <Link href="/" className="brand" aria-label={PERSON.name}>YD<span>.</span></Link>
+        <ul className="desktop-links">{links}</ul>
+        <div className="nav-actions">
+          <button className="theme-switch" onClick={toggleTheme} type="button">
+            <span className="day"><span className="sr-only">Switch to dark theme</span><i /></span>
+            <span className="night"><span className="sr-only">Switch to light theme</span><span aria-hidden>☀</span></span>
+          </button>
+          <a href={PERSON.resume} className="nav-resume" download>Résumé <span aria-hidden>↓</span></a>
+          <details ref={menu} className="mobile-links" onKeyDown={e => {
+            if (e.key === "Escape") {
+              e.currentTarget.open = false;
+              e.currentTarget.querySelector("summary")?.focus();
+            }
+          }} onBlur={e => {
+            if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;
+          }}>
+            <summary>Menu</summary>
+            <ul onClick={() => { if (menu.current) menu.current.open = false; }}>
+              {links}
+              <li><a href={PERSON.resume} download>Download résumé ↓</a></li>
+            </ul>
+          </details>
+        </div>
       </nav>
     </header>
   );

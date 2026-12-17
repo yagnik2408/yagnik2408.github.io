@@ -45,9 +45,9 @@ export function ProjectIndex() {
         </label>
       </div>
       <p className="mt-6 text-sm text-ash" aria-live="polite">{list.length} project{list.length === 1 ? "" : "s"}</p>
-      <ul className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-6 grid gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
         {list.map((p) => (
-          <li key={p.slug}><ProjectCard project={p} index={PROJECTS.indexOf(p)} /></li>
+          <li key={p.slug}><ProjectCard project={p} /></li>
         ))}
       </ul>
     </div>

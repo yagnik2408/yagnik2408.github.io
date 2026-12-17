@@ -1,44 +1,26 @@
 import Link from "next/link";
 import type { Project } from "@/constants/projects";
 import { WorkflowPreview } from "./workflow-preview";
-import { TiltCard } from "./tilt-card";
 
-export function ProjectCard({ project, large = false }: { project: Project; index: number; large?: boolean }) {
+export function ProjectCard({ project }: { project: Project }) {
   return (
-    <TiltCard className={`rounded-2xl border border-line bg-panel ${large ? "" : "h-full"}`}>
-      <article className="flex h-full flex-col overflow-hidden rounded-2xl">
-        <div className={`${large ? "aspect-[16/9]" : "aspect-[16/10]"} overflow-hidden border-b border-line`}>
-          <div className="h-full w-full transition-transform duration-700 hover:scale-105">
-            <WorkflowPreview project={project} />
-          </div>
-        </div>
-        <div className="flex flex-1 flex-col gap-3 p-6">
-          <p className="eyebrow">{project.kind} · {project.category}</p>
-          <h3 className="display text-2xl text-ivory">
-            <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 after:content-['']">
-              {project.title}
-            </Link>
-          </h3>
-          <p className="text-sm leading-relaxed text-ash">{project.summary}</p>
-          <p className="text-xs text-gold/80">{project.status}</p>
-          <ul className="mt-auto flex flex-wrap gap-2 pt-2">
-            {project.stack.slice(0, 5).map((s) => (
-              <li key={s} className="rounded-full border border-line px-2.5 py-1 text-[11px] text-ash">{s}</li>
-            ))}
-          </ul>
-        </div>
-      </article>
-      {project.repo && (
-        <a
-          href={project.repo}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="absolute right-4 top-4 z-10 rounded-full border border-gold/60 bg-obsidian/80 px-3.5 py-1.5 text-xs text-gold backdrop-blur transition-colors hover:bg-gold hover:text-obsidian"
-          aria-label={`Open ${project.title} repository on GitHub (opens in a new tab)`}
-        >
-          View repository ↗
-        </a>
-      )}
-    </TiltCard>
+    <article className="case-card">
+      <WorkflowPreview slug={project.slug} />
+      <div className="mt-5 flex items-center justify-between gap-3">
+        <p className="eyebrow">{project.kind}</p>
+        {project.repo && (
+          <a href={project.repo} target="_blank" rel="noopener noreferrer"
+            className="relative z-10 text-sm text-ash hover:text-gold"
+            aria-label={`Open ${project.title} on GitHub`}>GitHub ↗</a>
+        )}
+      </div>
+      <h3 className="display mt-2 text-2xl">
+        <Link href={`/projects/${project.slug}`}>{project.title} <span aria-hidden>↗</span></Link>
+      </h3>
+      <p className="mt-2 leading-relaxed text-ash">{project.subtitle}</p>
+      <ul className="mt-4 flex flex-wrap gap-2">
+        {project.stack.slice(0, 4).map(tool => <li key={tool} className="rounded-full border border-line px-3 py-1 text-xs text-ash">{tool}</li>)}
+      </ul>
+    </article>
   );
 }

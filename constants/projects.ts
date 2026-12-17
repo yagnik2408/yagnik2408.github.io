@@ -202,7 +202,7 @@ export const PROJECTS: Project[] = [
     category: "RAG and LLM Applications",
     kind: "Personal",
     status: "Personal project · Streamlit prototype",
-    featured: false,
+    featured: true,
     summary:
       "Upload a PDF and get exam-style multiple-choice and short-answer questions generated from retrieved passages.",
     stack: ["LangChain", "FAISS", "Azure OpenAI GPT-4o", "Streamlit"],
